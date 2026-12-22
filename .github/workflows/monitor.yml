@@ -9,7 +9,7 @@ jobs:
 
     permissions:
       contents: write
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,8 +24,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Install Playwright browsers
-        run: python -m playwright install
+      # 当前启用的监控均采用轻量 HTTP 请求解析，无需下载 Playwright 浏览器。
+      # 如后续重新启用 SportingLife（ENABLED = True），取消下方注释即可：
+      # - name: Install Playwright Chromium
+      #   run: python -m playwright install chromium
 
       - name: Run all monitors
         run: python main.py
@@ -37,6 +39,6 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add .
+          git add good-monitor/
           git diff --staged --quiet || git commit -m "Automated update of product data"
           git push

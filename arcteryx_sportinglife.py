@@ -1,6 +1,4 @@
 import asyncio
-from playwright.async_api import async_playwright
-from playwright_stealth import stealth_async
 
 URL = "https://www.sportinglife.ca/en-CA/arcteryx/sale/?prefn1=gender&prefv1=Men%27s"
 CSS_SELECTOR = ".product-name"
@@ -10,8 +8,15 @@ NAME = "SportingLife Arc'teryx"
 DATA_FILE_NAME = "arcteryx_sportinglife_titles.json"
 NOTICE_PREFIX = "SportingLife"
 BRAND = "Arc'teryx"
+# 目标站点已启用 Cloudflare 人机验证 (HTTP 403 / cf-mitigated: challenge)，
+# GitHub Actions 无头环境无法自动抓取，默认禁用；如需恢复请将此项改为 True 并安装 Playwright。
+ENABLED = False
+
 
 async def fetch_titles_async():
+    from playwright.async_api import async_playwright
+    from playwright_stealth import stealth_async
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
@@ -37,6 +42,7 @@ async def fetch_titles_async():
         await browser.close()
         print(f"[{NAME}] 获取到 {len(titles)} 个商品标题")
         return titles
+
 
 def fetch_titles():
     return asyncio.run(fetch_titles_async())

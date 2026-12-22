@@ -1,7 +1,5 @@
 requests
-beautifulsoup4
-playwright==1.42.0
-playwright-stealth==1.0.6
-lxml
-pandas
 urllib3
+# 如后续重新启用 SportingLife (arcteryx_sportinglife.py 中的 ENABLED = True)，取消以下依赖注释：
+# playwright==1.42.0
+# playwright-stealth==1.0.6
